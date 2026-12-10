@@ -15,6 +15,13 @@
                 "buildType": "apk"
             }
         },
+        "refactor": {
+            "distribution": "internal",
+            "channel": "refactor",
+            "android": {
+                "buildType": "apk"
+            }
+        },
         "production": {
             "autoIncrement": true
         }
