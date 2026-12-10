@@ -20,7 +20,7 @@ Semua angka di bawah hasil eksekusi, bukan perkiraan.
 | Lint (`eslint .`) | **45 error + 68 warning** di 25 dari 45 file | ⚠️ baseline; 51× `no-unused-vars`, 19× `react-hooks/refs`, 13× `react-hooks/set-state-in-effect`, 6× `exhaustive-deps` |
 | Format (`prettier --check`) | **64 file** belum sesuai format | ⚠️ jangan `--write` massal sebelum Fase 2 (diff ribuan baris) |
 | Test | tidak ada file test, tidak ada jest | ❌ belum ada |
-| `npm audit` | **42 kerentanan**: 3 critical, 14 high, 24 moderate, 1 low | ⚠️ mayoritas rantai build/dev (metro, babel, tar, shell-quote, ws, undici, node-forge, postcss) |
+| `npm audit` | **54 kerentanan**: 3 critical, 14 high, 36 moderate, 1 low | ⚠️ mayoritas rantai build/dev (metro, babel, tar, shell-quote, ws, undici, node-forge, postcss) + ±12 moderate dari tooling test (jest/jsdom) — tidak ikut ke APK |
 | Script `package.json` | `start/android/ios/web` + **`typecheck`, `lint`, `lint:fix`, `format:check`, `format`** | ✅ gate dasar ada |
 | Ukuran kode | 44 file TS/TSX = 24.292 baris; `App.tsx` 3.701 baris | ⚠️ monolit |
 | APK terpasang | 2.2.4 · versionCode **3** · 63,2 MB · 4 ABI | ⚠️ lihat skill `masiv-build-release-hardening` |

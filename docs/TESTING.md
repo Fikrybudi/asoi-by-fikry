@@ -35,6 +35,9 @@ Jalankan: `npm test` (atau `npm test -- --watch` saat mengembangkan).
 
 - `jest.config.js` memakai `preset: 'jest-expo'` → TS/TSX ditransform oleh `babel-preset-expo`,
   modul native di-mock otomatis.
+- `jest`, `jest-expo`, `@types/jest` **wajib di `devDependencies`**, bukan `dependencies`.
+  (`expo install` sempat menaruhnya di `dependencies`; sudah dipindah — kalau tidak, paket test
+  ikut terhitung sebagai dependensi aplikasi.)
 - Test tidak perlu `as never` kalau tipe objeknya lengkap; sementara ini dipakai untuk
   memangkas boilerplate objek `Survey`/`OverlayGeoData` yang besar.
 - Kalau menambah test yang mengimpor modul native baru dan gagal di jest, tambahkan
