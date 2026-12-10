@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [refactor/hardening, rebranding/mavis, main]
+  pull_request:
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install (exact dari lockfile)
+        run: npm ci
+
+      - name: Typecheck — WAJIB LULUS
+        run: npm run typecheck
+
+      - name: Test — WAJIB LULUS
+        run: npm test -- --ci --silent
+
+      # Lint masih punya 45 error baseline (lihat docs/FASE0-BASELINE.md).
+      # Jangan blokir dulu; begitu angkanya 0, hapus continue-on-error.
+      - name: Lint — informatif (belum memblokir)
+        run: npm run lint
+        continue-on-error: true
