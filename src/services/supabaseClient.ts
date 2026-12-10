@@ -5,14 +5,21 @@
 import { createClient } from '@supabase/supabase-js';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-// Supabase credentials (reads from env variables with safe fallback)
-const SUPABASE_URL = (typeof process !== 'undefined' && process.env && process.env.EXPO_PUBLIC_SUPABASE_URL)
-    ? process.env.EXPO_PUBLIC_SUPABASE_URL
-    : 'https://kpsilvibobjvqxanugto.supabase.co';
+// Kredensial WAJIB datang dari environment (lihat .env.example).
+// Tidak ada fallback hardcoded: build yang lupa mengisi env harus gagal keras,
+// bukan diam-diam memakai key lama yang sudah mati.
+// Catatan: Expo hanya meng-inline nilai env yang ditulis LITERAL seperti di
+// bawah (process.env.EXPO_PUBLIC_*) — jangan dibungkus variabel lain.
+const SUPABASE_URL = process.env.EXPO_PUBLIC_SUPABASE_URL;
+const SUPABASE_ANON_KEY = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
 
-const SUPABASE_ANON_KEY = (typeof process !== 'undefined' && process.env && process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY)
-    ? process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY
-    : 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imtwc2lsdmlib2JqdnF4YW51Z3RvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjY0NTUxMjEsImV4cCI6MjA4MjAzMTEyMX0.7W2JMeVnezluKTlNvHI-_FmfatDYHawUGSXf-ooY0so';
+if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+    throw new Error(
+        'EXPO_PUBLIC_SUPABASE_URL / EXPO_PUBLIC_SUPABASE_ANON_KEY belum diisi. ' +
+            'Salin .env.example menjadi .env lalu isi nilainya, atau set lewat EAS env ' +
+            'untuk build cloud.'
+    );
+}
 
 // Create Supabase client with offline session support
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
@@ -26,4 +33,3 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
 
 // Storage bucket name for photos
 export const PHOTO_BUCKET = 'survey-photos';
-
