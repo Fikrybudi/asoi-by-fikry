@@ -41,3 +41,6 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# scratch kerja (mockup, dump, deck script) — jangan di-commit
+_scratch/
