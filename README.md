@@ -1,131 +1,136 @@
-# 🗺️ ASOI (Aplikasi Survey Online)
+# ⚡ MASIV Mobile — Mobile Asset Surveying, Information and Verification System
+### Sistem Informasi Geografis (GIS) Survey Lapangan — PT PLN (Persero)
 
-**ASOI** adalah aplikasi mobile berbasis **React Native (Expo)** yang dirancang untuk mempermudah proses survey lapangan aset PLN (Tiang, Gardu, dan Jalur Kabel). Aplikasi ini bekerja secara **Offline-First**, memungkinkan surveyor bekerja di area tanpa sinyal dan menyinkronkan data ke Cloud (Supabase) saat kembali online.
+![App Version](https://img.shields.io/badge/version-v2.2.6-0D47A1?style=flat) ![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iOS-2E7D32?style=flat) ![Expo](https://img.shields.io/badge/Expo-SDK%2054-000020?style=flat&logo=expo&logoColor=white) ![Supabase](https://img.shields.io/badge/Supabase-Cloud%20Sync-3ECF8E?style=flat&logo=supabase&logoColor=white)
 
-![App Status](https://img.shields.io/badge/version-v2.1-blue) ![Platform](https://img.shields.io/badge/platform-Android%20%7C%20iOS-green) ![Expo](https://img.shields.io/badge/sdk-Expo%2054-black)
+**MASIV (Mobile Asset Surveying, Information and Verification System)** adalah aplikasi mobile berbasis **React Native (Expo)** yang dirancang khusus untuk mempermudah proses survey lapangan aset distribusi tenaga listrik **PT PLN (Persero)** (Tiang, Gardu, Jalur Kabel, Jembatan Kabel, dan Persil Pelanggan).
 
-## 🆕 What's New in v2.1 (Asoi v2.1)
-
-- **⚡ Standar Kop Gambar Teknik PT PLN (PERSERO)**: Hasil export PDF Gambar kini dilengkapi Kop Gambar Resmi PLN standar CAD/GIS dengan Logo Vector PLN (Perisai Kuning & Petir Merah), Double Outer Frame Border, Data Teknis Peta, dan **Kolom Pengesahan Tanda Tangan Resmi** (Disurvey Oleh, Diperiksa Oleh, Disetujui Oleh Manager PLN ULP/UP3).
-- **📋 Form Modal Metadata Export PLN (Persistent & Auto-Remember)**: Modal pre-export yang interaktif untuk menginput Nama UID, UP3, ULP, Surveyor, Jabatan Pemeriksa (*TL HAR*, *TL RENSIS*, *ASMAN KONS*, atau *TL TEKNIK*), Nama Pemeriksa, dan Manager. Data tersimpan otomatis di perangkat HP sehingga tidak perlu mengetik ulang untuk survey berikutnya.
-- **📐 Fixed-Scale Multi-Page PDF Export (`📐 Skala Saat Ini`)**: Export PDF multi-halaman berbasis **skala mengunci (misal `1 : 2.500`)** yang 100% konsisten & seragam dari halaman 1 hingga akhir.
-- **📍 Penanda Sambungan Berurutan (`A-A`, `B-B`, `C-C`)**: Sambungan antar halaman berurutan presisi dengan *1-span safety buffer* & margin ~22% sehingga garis potong merah dan badge huruf dijamin 100% utuh, tebal, dan tidak terpotong tepi kertas.
-- **👁️ Peningkatan Kontras & Live Skala Peta**:
-  - Indikator Skala Peta Real-time (`1 : xxxx`) di pojok kanan atas peta.
-  - Ketebalan garis kabel lebih tipis namun ultra-kontras pada peta satelit.
-  - Badge label tiang tanpa background box yang warnanya otomatis menyesuaikan mode peta aktif.
+Dengan motto **"Survey Made Easy: Mudah, Cepat, Akurat"**, MASIV bekerja secara **Offline-First**, memungkinkan surveyor memetakan aset di area tanpa sinyal dan menyinkronkan data ke Cloud (**Supabase**) saat kembali online — serta memiliki paritas penuh dengan **[MASIV Web](https://github.com/Fikrybudi/masivweb)**.
 
 ---
 
-## ✨ Fitur Utama
+## 🌟 Fitur Utama & Pembaruan Terbaru (v2.2.6)
 
-*   **📍 Pemetaan Aset**: Plotting posisi Tiang (TR/TM), Gardu, dan Jalur (SUTR/SUTM/SKUTM) secara presisi menggunakan GPS.
-*   **📡 Offline Mode**: Data tersimpan aman di HP lokal saat tidak ada internet.
-*   **☁️ Cloud Sync**: Sinkronisasi dua arah (Upload/Download) dengan database Supabase.
-*   **📄 Export Data Professional**:
-    *   **PDF Resmi PLN**: Laporan gambar peta & rekap material dengan Kop Gambar PLN resmi (Single/Multi-page fixed scale).
-    *   **KML**: Kompatibel dengan Google Earth.
-    *   **CSV**: Kompatibel dengan Excel & Google Maps Import.
-*   **🛠️ Tools Lengkap**:
-    *   Layer Control (menyembunyikan/menampilkan label & titik aset).
-    *   Snap-to-Location (Pasang titik survey di lokasi saat ini).
-    *   Standar Konstruksi Lokal Area Banten Selatan (SUTM & SUTR).
-    *   Live Real-time Scale Display & Zoom level persistence.
-    *   Edit Survey & History Management.
-*   **📸 Dokumentasi**: Foto aset langsung dari aplikasi.
+### 1. 🗺️ Pemetaan Aset GIS & Smart Drafting
+- **🎯 Tiang Acuan (Anchor Tiang) & Percabangan Fleksibel**: Pilih tiang mana saja sebagai titik acuan penarikan jalur/cabang berikutnya langsung dari peta atau popup aksi tiang, dilengkapi banner indikator aktif.
+- **🔢 Penomoran Tiang Bersih & Standar**: Penomoran urut otomatis tanpa awalan `T` (`1, 2, 3...`), percabangan kanan/kiri (`R`/`L`), serta tiang berstatus **Eksisting** ditampilkan rapi tanpa nomor urut baru.
+- **⚡ Aset Lengkap**: Plotting **Tiang** (TR/TM, Beton/Besi, Tinggi, Kekuatan, Konstruksi, Stayset, Pondasi, Grounding), **Gardu Distribusi**, **Jalur Kabel** (SUTM, SUTR, SKTM, SKUTM, Underbuild SUTR), **Jembatan Kabel**, dan **Persil Pelanggan**.
+- **↩️ Undo & Redo Cepat**: Tombol Undo/Redo melayang (hingga 20 histori aksi) untuk membatalkan atau mengulang perubahan aset secara instan.
 
----
+### 2. ⚡ Integrasi Live Database Beban Trafo (4 ULP)
+- Terhubung langsung ke database pengukuran beban trafo live (`fikrybudi.github.io/dashboard-beban-trafo/`) mencakup **4 ULP** (**Rangkas, Malimping, Pandeglang, Labuan** — 4.400+ gardu unik).
+- Otomatis melakukan deduplikasi dan mengambil **data pengukuran paling terbaru** per gardu.
+- Dilengkapi **Dropdown Rekomendasi Autocomplete** (pencarian kode gardu, penyulang, atau ULP), tombol refresh live, auto-match gardu survey, dan **kartu preview beban** sebelum export PDF.
 
-## 📱 Screenshots
+### 3. 📋 Rekap Survey, Pekerjaan Tambahan & Export Resmi PLN
+- **➕ Pekerjaan Tambahan (Non-Paket)**: Tambah item pekerjaan custom/non-paket di layar Rekap Survey (lengkap dengan preset cepat) yang otomatis ikut tercetak di PDF Gambar & CSV.
+- **📐 Export PDF Gambar Kop Resmi PT PLN (Persero)**:
+  - Logo Vector PLN, Double Outer CAD Frame, Banner Header Biru PLN, dan Kolom Pengesahan Tanda Tangan (*Disurvey Oleh*, *Diperiksa*, *Disetujui Manager ULP/UP3*) dengan **Auto-Remember**.
+  - **Fixed-Scale Multi-Page PDF** (`Skala Saat Ini`, per 8 tiang TM, per 400m, atau 1 halaman penuh) dengan penanda sambungan berurutan (`A-A`, `B-B`, `C-C`).
+  - Tabel Rincian Pekerjaan (termasuk Beban Trafo Terupdate, Uprating Trafo, dan Pekerjaan Tambahan Non-Paket) serta Legenda Peta Vektor.
+- **📋 Berita Acara (BA) Survey PDF**: Form Berita Acara lengkap dengan kanvas tanda tangan digital langsung di layar HP.
+- **🌍 Export KML (Google Earth)** & **📊 Export CSV (Excel)**.
 
-*(Silakan tambahkan screenshot aplikasi di folder `assets/screenshots` dan link di sini)*
+### 4. 🗂️ Data Eksisting Cloud GIS & Overlay Offline
+- Muat data jaringan eksisting (JTM & JTR) langsung dari Cloud GIS berdasarkan ULP/Gardu terdekat dengan **fallback offline otomatis** dari indeks lokal.
+- Mendukung import file **KML, KMZ, dan CSV** lokal.
+
+### 5. 🔔 Notifikasi Realtime Superadmin & OTA Update
+- **Notifikasi Realtime Cloud**: Akun Superadmin menerima notifikasi melayang (*floating toast*), getaran lembut, badge unread di header, dan riwayat aktivitas setiap ada survey baru/diperbarui di cloud (dengan dukungan *offline catch-up*).
+- **OTA Update (EAS Update)**: Pembaruan aplikasi langsung dari dalam menu *"Cek Pembaruan Aplikasi"* tanpa perlu install ulang APK.
 
 ---
 
 ## 🛠️ Tech Stack
 
-*   **Framework**: [React Native](https://reactnative.dev/) with [Expo](https://expo.dev/) (Managed Workflow).
-*   **Bahasa**: TypeScript.
-*   **Map Engine**: WebView Leaflet.js dengan Local Inlined html2canvas (100% Offline capture).
-*   **PDF Generator**: `pdf-lib` (Vector graphics rendering & custom title block).
-*   **Database (Lokal)**: `AsyncStorage` & FileSystem persistence.
-*   **Database (Cloud)**: [Supabase](https://supabase.com/).
-*   **Build Tool**: EAS (Expo Application Services).
+- **Framework**: [React Native](https://reactnative.dev/) + [Expo SDK 54](https://expo.dev/) (TypeScript)
+- **Map Engine**: WebView Leaflet.js + Local Inlined `html2canvas` (100% Offline Map Capture)
+- **PDF Engine**: `pdf-lib` & `expo-print` (Vector CAD & Kop Resmi PLN)
+- **Local Storage**: `AsyncStorage` & `expo-file-system` (Offline-First)
+- **Cloud Backend**: [Supabase](https://supabase.com/) (PostgreSQL, Auth & Realtime)
+- **Build & OTA**: EAS (Expo Application Services)
 
 ---
 
 ## 🚀 Cara Install & Jalankan
 
 ### Prasyarat
-*   Node.js (LTS Version).
-*   Expo CLI (`npm install -g expo-cli`).
+- [Node.js](https://nodejs.org/) (LTS 18+)
+- Aplikasi **Expo Go** di Android/iOS (untuk development)
 
 ### Langkah-langkah
 
-1.  **Clone Repository**
-    ```bash
-    git clone https://github.com/Fikrybudi/asoi-by-fikry.git
-    cd asoi-by-fikry
-    ```
+1. **Clone Repository**
+   ```bash
+   git clone https://github.com/Fikrybudi/asoi-by-fikry.git
+   cd asoi-by-fikry
+   ```
 
-2.  **Install Dependencies**
-    ```bash
-    npm install
-    ```
+2. **Install Dependencies**
+   ```bash
+   npm install
+   ```
 
-3.  **Setup Supabase**
-    *   Buat project baru di Supabase.
-    *   Jalankan query SQL di file `supabase_schema.sql` pada SQL Editor Supabase Anda.
+3. **Konfigurasi Environment (`.env`)**
+   ```env
+   EXPO_PUBLIC_SUPABASE_URL=https://your-project-id.supabase.co
+   EXPO_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+   ```
 
-4.  **Jalankan Aplikasi**
-    ```bash
-    npx expo start
-    ```
+4. **Jalankan Server Development**
+   ```bash
+   npx expo start
+   # Atau dengan tunnel (lintas jaringan):
+   npx expo start --tunnel -c
+   ```
 
 ---
 
-## 📦 Cara Build APK (Android)
+## 📦 Build APK & Publikasi OTA Update (EAS)
 
-Untuk membuat file `.apk` yang bisa diinstal di HP:
+```bash
+# Login akun EAS
+npx eas-cli login
 
-1.  **Login ke EAS**
-    ```bash
-    npx eas-cli login
-    ```
+# Publish OTA Update ke channel preview (tanpa rebuild APK)
+npx eas-cli update --branch preview --message "Deskripsi pembaruan"
 
-2.  **Build Profile Preview**
-    ```bash
-    npx eas-cli build -p android --profile preview
-    ```
-3.  Tunggu proses build selesai dan download link APK yang diberikan.
+# Build APK baru (Android preview)
+npx eas-cli build -p android --profile preview
+```
 
 ---
 
 ## 📂 Struktur Project
 
-```
+```text
 pln-survey-app/
-├── assets/                 # Icons & Images
+├── assets/                     # Logo MASIV, Splash Screen & Icons
 ├── src/
-│   ├── components/         # Reusable UI Components
-│   │   ├── Forms/          # Form Input (Tiang, Gardu, Jalur, BA)
-│   │   ├── Map/            # Map Logic & Rendering (SurveyMap, mapHtml)
-│   │   └── Toolbar/        # Bottom Action Bar
-│   ├── screens/            # Layar Utama (Map, History, Summary)
-│   ├── services/           # Logic Database (Local & Supabase)
-│   ├── utils/              # Helper Functions (pdfExport, geoUtils, rincian)
-│   └── types/              # TypeScript Definitions
-├── App.tsx                 # Entry Point
-├── app.json                # Expo Config
-└── eas.json                # EAS Build Config
+│   ├── components/
+│   │   ├── Forms/              # TiangForm, GarduForm, JalurForm, BASurveyForm, OverlayManager
+│   │   ├── Map/                # SurveyMap (WebView Leaflet Bridge)
+│   │   ├── Modals/             # TiangActionModal, NotificationModal, LayerControlModal, MenuModal, AboutModal
+│   │   └── Toolbar/            # Bottom Action Toolbar
+│   ├── screens/                # LoginScreen, SurveyHistoryScreen, SurveySummaryScreen
+│   ├── services/               # database, supabaseService, trafoLoadService, cloudGisService, notificationService
+│   ├── utils/                  # mapHtml, pdfExport, baSurveyPdf, exportUtils, geoUtils, rincianPekerjaan, branchUtils
+│   └── types/                  # TypeScript Definitions
+├── App.tsx                     # Entry Point & Orchestration
+├── app.json                    # Expo & MASIV App Configuration
+└── eas.json                    # EAS Build & Update Configuration
 ```
 
 ---
 
-## 📝 Lisensi
+## 👥 Tim Pengembang & Lisensi
 
-Copyright © 2026 **Fikry Budi**. All Rights Reserved.
-Dibuat khusus untuk keperluan Survey PLN.
+Dikembangkan oleh **Tim MASIV — PT PLN (Persero) UP3 Banten Selatan**:
+- **Fikry Budi H**
+- **Rifzki Yanika Sukoco**
+- **Dinda Widi Mirna**
+
+Copyright © 2026 **Tim MASIV / PLN OPTADIS**. All Rights Reserved.
 
 ---
-*Dokumentasi Pengguna lengkap dapat dilihat di [USER_GUIDE.md](./USER_GUIDE.md)*
+*Panduan penggunaan lengkap tersedia di [USER_GUIDE.md](./USER_GUIDE.md) • Catatan rilis di [RELEASE_NOTES.md](./RELEASE_NOTES.md)*

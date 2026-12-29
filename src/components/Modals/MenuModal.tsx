@@ -78,7 +78,7 @@ function MenuModal({
                 onOpenNotifications();
               }}
             >
-              <Ionicons name="notifications-outline" size={24} color="#D97706" style={{ marginRight: 12 }} />
+              <Ionicons name="notifications-outline" size={24} color="#1565C0" style={{ marginRight: 12 }} />
               <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                 <Text style={{ fontSize: 15, color: '#333', fontWeight: '600' }}>Pemberitahuan Survey</Text>
                 {unreadCount > 0 && (

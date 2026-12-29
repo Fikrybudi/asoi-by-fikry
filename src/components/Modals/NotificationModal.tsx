@@ -72,32 +72,32 @@ export function NotificationModal({
                   <Ionicons name="close" size={22} color="#FFFFFF" />
                 </TouchableOpacity>
               </View>
+            </View>
 
-              {/* Action Toolbar */}
-              <View style={styles.toolbar}>
-                <View style={styles.unreadBadgeRow}>
-                  {unreadCount > 0 ? (
-                    <View style={styles.unreadBadge}>
-                      <Text style={styles.unreadBadgeText}>{unreadCount} Baru</Text>
-                    </View>
-                  ) : (
-                    <Text style={styles.countText}>{notifications.length} Total</Text>
-                  )}
-                </View>
-                <View style={{ flexDirection: 'row', gap: 8 }}>
-                  {unreadCount > 0 && (
-                    <TouchableOpacity style={styles.readAllBtn} onPress={onMarkAllRead}>
-                      <Ionicons name="checkmark-done" size={14} color="#1D4ED8" style={{ marginRight: 4 }} />
-                      <Text style={styles.readAllText}>Tandai Dibaca</Text>
-                    </TouchableOpacity>
-                  )}
-                  {notifications.length > 0 && (
-                    <TouchableOpacity style={styles.clearBtn} onPress={onClearAll}>
-                      <Ionicons name="trash-outline" size={14} color="#DC2626" style={{ marginRight: 4 }} />
-                      <Text style={styles.clearText}>Bersihkan</Text>
-                    </TouchableOpacity>
-                  )}
-                </View>
+            {/* Action Toolbar (PLN Light Sub-bar) */}
+            <View style={styles.toolbar}>
+              <View style={styles.unreadBadgeRow}>
+                {unreadCount > 0 ? (
+                  <View style={styles.unreadBadge}>
+                    <Text style={styles.unreadBadgeText}>{unreadCount} Baru</Text>
+                  </View>
+                ) : (
+                  <Text style={styles.countText}>{notifications.length} Total Notifikasi</Text>
+                )}
+              </View>
+              <View style={{ flexDirection: 'row', gap: 8 }}>
+                {unreadCount > 0 && (
+                  <TouchableOpacity style={styles.readAllBtn} onPress={onMarkAllRead}>
+                    <Ionicons name="checkmark-done" size={14} color="#0D47A1" style={{ marginRight: 4 }} />
+                    <Text style={styles.readAllText}>Tandai Dibaca</Text>
+                  </TouchableOpacity>
+                )}
+                {notifications.length > 0 && (
+                  <TouchableOpacity style={styles.clearBtn} onPress={onClearAll}>
+                    <Ionicons name="trash-outline" size={14} color="#C62828" style={{ marginRight: 4 }} />
+                    <Text style={styles.clearText}>Bersihkan</Text>
+                  </TouchableOpacity>
+                )}
               </View>
             </View>
 
@@ -211,16 +211,13 @@ const styles = StyleSheet.create({
   },
   header: {
     paddingHorizontal: 16,
-    paddingTop: 16,
-    paddingBottom: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: '#0A3880',
+    paddingTop: 14,
+    paddingBottom: 14,
     backgroundColor: '#0D47A1',
   },
   headerTitleRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginBottom: 12,
   },
   iconCircle: {
     width: 38,
@@ -240,7 +237,7 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontSize: 11.5,
-    color: '#E0E7FF',
+    color: '#BBDEFB',
     marginTop: 2,
   },
   closeBtn: {
@@ -251,15 +248,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingTop: 4,
+    paddingHorizontal: 16,
+    paddingVertical: 10,
+    backgroundColor: '#E3F2FD',
+    borderBottomWidth: 1,
+    borderBottomColor: '#BBDEFB',
   },
   unreadBadgeRow: {
     flexDirection: 'row',
     alignItems: 'center',
   },
   unreadBadge: {
-    backgroundColor: '#FF9800',
-    paddingHorizontal: 8,
+    backgroundColor: '#0D47A1',
+    paddingHorizontal: 10,
     paddingVertical: 3,
     borderRadius: 12,
   },
@@ -269,21 +270,22 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   countText: {
-    color: '#64748B',
+    color: '#0D47A1',
     fontSize: 12,
+    fontWeight: '600',
   },
   readAllBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 10,
     paddingVertical: 5,
-    backgroundColor: '#EFF6FF',
+    backgroundColor: '#FFFFFF',
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: '#BFDBFE',
+    borderColor: '#90CAF9',
   },
   readAllText: {
-    color: '#1D4ED8',
+    color: '#0D47A1',
     fontSize: 11.5,
     fontWeight: '600',
   },
@@ -292,19 +294,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 10,
     paddingVertical: 5,
-    backgroundColor: '#FEF2F2',
+    backgroundColor: '#FFFFFF',
     borderRadius: 6,
     borderWidth: 1,
-    borderColor: '#FECACA',
+    borderColor: '#EF9A9A',
   },
   clearText: {
-    color: '#DC2626',
+    color: '#C62828',
     fontSize: 11.5,
     fontWeight: '600',
   },
   list: {
     maxHeight: 480,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F5F7FA',
   },
   emptyContainer: {
     alignItems: 'center',
